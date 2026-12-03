@@ -116,11 +116,11 @@ document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
       say:["Iyabolaji Food (iyabolaji.vercel.app) is Ola's newest build — a loud, playful site for a Lagos food brand with the full menu, build-your-plate ordering and a cart, a scratch-for-today's-deal promo, weekly drops and a hiring page."] },
 
     { id:'motion', match:/motion|animat|\bfilms?\b|\breel|\b3d\b|after effects|\bedit(s|ing|or)?\b/,
-      say:["Ola is also a motion designer. He makes brand films with 3D renders, kinetic type and edits cut to the beat — watch four of them in the Motion films section of the Projects page.",
+      say:["Ola is also a motion designer. He makes brand films with 3D renders, kinetic type and edits cut to the beat — watch five of them in the Motion films section of the Projects page, including the new lyric edit Highest in the room.",
            "Besides websites, Ola designs motion: identity films, 3D phone and product shots, lyric films and edit breakdowns. They're on the Projects page under Motion films."] },
 
     { id:'projects', match:/project|portfolio|work|built|build|show me|what has he|case stud/,
-      say:["Nine featured projects: Sojourn Nigeria, Iyabolaji Food, QUMI Fashion, CityGirl Wardrobe, Primusige, Drivers@Work, SequencePro, The Neo Consult and Eko Streets — plus four motion films. All on the Projects page.",
+      say:["Nine featured projects: Sojourn Nigeria, Iyabolaji Food, QUMI Fashion, CityGirl Wardrobe, Primusige, Drivers@Work, SequencePro, The Neo Consult and Eko Streets — plus five motion films. All on the Projects page.",
            "His range goes from a four-city booking platform down to fashion storefronts and photography portfolios. Head to Projects for live links."] },
 
     { id:'neo', match:/neo ?consult/,
@@ -424,6 +424,7 @@ document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
   ['playing', 'canplay', 'seeked', 'pause'].forEach(ev => lv.addEventListener(ev, () => busy(false)));
   const open = card => {
     opener = card; holding = true; sync();
+    lb.classList.toggle('wide', 'wide' in card.dataset);
     busy(true); lv.poster = vid(card).poster; lv.src = card.dataset.video; lv.muted = false;
     lb.hidden = false; requestAnimationFrame(() => lb.classList.add('open'));
     document.documentElement.style.overflow = 'hidden';

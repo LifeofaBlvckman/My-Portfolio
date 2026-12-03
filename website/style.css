@@ -786,3 +786,13 @@ a.rail-scroll:hover{color:var(--orange-lt)}
 @keyframes cbOrbit{to{transform:rotate(360deg)}}
 @keyframes cbTwinkle{0%,100%{transform:scale(1);opacity:1}45%{transform:scale(.72);opacity:.75}60%{transform:scale(1.08);opacity:1}}
 @media(prefers-reduced-motion:reduce){.cb-trigger::before,.cb-trigger svg path{animation:none}}
+
+/* ── wide (16:9) film above the vertical reels ── */
+.reel-wide{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(1.6rem,4vw,3.4rem);align-items:center;margin-bottom:clamp(2.8rem,5vw,4rem)}
+.reel-card.wide{aspect-ratio:16/9}
+.reel-new{position:absolute;top:12px;left:12px;z-index:2;font-size:.58rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:.28rem .7rem;border-radius:20px;color:#fff;background:var(--orange);box-shadow:0 6px 18px rgba(226,88,42,.45)}
+.rw-copy h3{font-size:clamp(1.45rem,2.5vw,2rem);font-weight:600;letter-spacing:-.01em;margin:0 0 .75rem;transition:color .25s}
+.reel-wide:hover .rw-copy h3{color:var(--orange-lt)}
+.rw-copy p:not(.fc-meta){font-size:.86rem;color:var(--muted);line-height:1.7;margin-bottom:1.1rem}
+@media(max-width:900px){.reel-wide{grid-template-columns:1fr;gap:1.2rem}}
+.lightbox.wide .lb-inner{width:min(94vw,calc(84vh * 16 / 9));aspect-ratio:16/9}
